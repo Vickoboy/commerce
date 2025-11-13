@@ -1,0 +1,20 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<div class="listings">
+    {% for listing in listings %}
+    <div class="listing">
+        <h2>{{ listing.title }}</h2>
+        <p>{{ listing.description|slice:":100" }}...</p>
+        {% if listing.bids.all %}
+            <p><strong>Price:</strong> ${{ listing.bids.last.amount }}</p>
+        {% else %}
+    <p><strong>Price:</strong> ${{ listing.starting_bid }}</p>
+        {% endif %}
+
+        <a href="{% url 'listing_detail' listing.id %}" class="btn">View Listing</a>
+    </div>
+{% endfor %}
+
+</div>
+{% endblock %}

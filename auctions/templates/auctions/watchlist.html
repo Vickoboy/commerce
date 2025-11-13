@@ -1,0 +1,14 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h2>Your Watchlist</h2>
+
+<ul>
+    {% for item in watchlist_items %}
+        <li><a href="{% url 'listing_detail' item.id %}">{{ item.title }}</a> - ${{ item.current_price }}</li>
+    {% empty %}
+        <li>Your watchlist is empty.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

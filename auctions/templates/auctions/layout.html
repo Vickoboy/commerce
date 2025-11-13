@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auction Site</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'auctions/style.css' %}">
+</head>
+<body>
+
+    <h1>Auction Site</h1>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Welcome, {{ user.username }}!</span>
+            <a href="{% url 'logout' %}">Logout</a>
+            <a href="{% url 'create_listing' %}">Create Listing</a>
+            <a href="{% url 'watchlist' %}">Watchlist</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+        <a href="{% url 'categories' %}">Categories</a>
+        <a href="{% url 'index' %}">Home</a>
+    </nav>
+
+    <hr>
+
+    {% block body %}
+    {% endblock %}
+
+</body>
+</html>

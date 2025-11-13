@@ -1,0 +1,74 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h2>{{ listing.title }}</h2>
+
+<p><strong>Description:</strong> {{ listing.description }}</p>
+<p><strong>Starting Bid:</strong> ${{ listing.starting_bid }}</p>
+<p><strong>Current Price:</strong> ${{ listing.current_price }}</p>
+
+{% if listing.image_preview %}
+    <img src="{{ listing.image_preview }}" alt="Listing Image" style="max-width: 500px;">
+{% else %}
+    <p>No image provided.</p>
+{% endif %}
+
+<p><strong>Posted by:</strong> {{ listing.owner.username }}</p>
+<p><strong>Date:</strong> {{ listing.created_at }}</p>
+
+{% if message %}
+    <p style="color: red;">{{ message }}</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <!-- Bid form -->
+    {% if listing.active and not is_owner %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" step="0.01" name="bid_amount" placeholder="Your Bid" max="99999999.99" required>
+            <button type="submit" name="place_bid">Place Bid</button>
+        </form>
+    {% endif %}
+
+    <!-- Watchlist buttons -->
+    {% if in_watchlist %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="remove_watchlist">Remove from Watchlist</button>
+        </form>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="add_watchlist">Add to Watchlist</button>
+        </form>
+    {% endif %}
+
+    <!-- Close auction button -->
+    {% if is_owner and listing.active %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="close_auction">Close Auction</button>
+        </form>
+    {% endif %}
+
+    <!-- Comment form -->
+    <h3>Leave a Comment:</h3>
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="comment" rows="4" cols="50" placeholder="Write your comment..."></textarea><br>
+        <button type="submit" name="add_comment">Post Comment</button>
+    </form>
+{% endif %}
+
+<!-- List of comments -->
+<h3>Comments:</h3>
+{% for comment in comments %}
+    <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc;">
+        <strong>{{ comment.user.username }}</strong> ({{ comment.timestamp }}):<br>
+        {{ comment.text }}
+    </div>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+{% endblock %}
