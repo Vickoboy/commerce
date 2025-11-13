@@ -89,4 +89,3 @@ CS50w 2025
 
 Make sure to replace `YOUR_USERNAME` in the clone URL with your actual GitHub username.
 
-Let me know once you paste this file or if you want me to help you push it to GitHub!```
